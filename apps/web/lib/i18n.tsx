@@ -556,9 +556,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem("sushrut.lang") as Lang | null;
       if (saved && LANGS.some((l) => l.code === saved)) setLangState(saved);
       else {
-        setChosen(false);
-        if (navigator.language.startsWith("hi")) setLangState("hi");
+        setLangState("en");
+        try { localStorage.setItem("sushrut.lang", "en"); } catch { /* ignore */ }
       }
+      setChosen(true);
     } catch { /* storage unavailable */ }
   }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);

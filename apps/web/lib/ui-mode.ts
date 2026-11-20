@@ -8,9 +8,9 @@ export type UiMode = "desktop" | "mobile";
 /** auto: desktop from 1024 px with a fine pointer (or from 1280 px with any pointer). Spec: docs/DESKTOP_UI_SPEC.md §1. */
 export function resolveMode(pref: UiPref | undefined): UiMode {
   if (pref === "desktop" || pref === "mobile") return pref;
-  if (typeof window === "undefined") return "mobile";
+  if (typeof window === "undefined") return "desktop";
   const w = window.innerWidth;
-  return w >= 1024 && (matchMedia("(pointer: fine)").matches || w >= 1280) ? "desktop" : "mobile";
+  return w >= 768 ? "desktop" : "mobile";
 }
 
 const SQUEEZE_WIDTH = 1280;
