@@ -135,11 +135,11 @@ export function SourceList({ sources, consulted = [] }: { sources: (Src & { n: n
 }
 
 /* ---------------- disclaimer ---------------- */
-export function DisclaimerChip() {
+export function DisclaimerChip({ className }: { className?: string } = {}) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   return (
-    <div className="text-[0.875rem] text-muted">
+    <div className={`text-[0.875rem] text-muted ${className ?? ""}`}>
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="inline-flex min-h-12 items-center gap-1.5">
         <Stethoscope aria-hidden className="h-4 w-4" />{t.disclaimerShort}
         <span className="text-info underline">{t.learnMore}</span>

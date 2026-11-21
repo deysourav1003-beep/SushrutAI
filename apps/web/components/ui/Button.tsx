@@ -25,9 +25,9 @@ export function Button({
       {...rest}
       aria-busy={loading || undefined}
       disabled={rest.disabled || loading}
-      className={`inline-flex min-w-12 items-center justify-center gap-2 rounded-[14px] font-bold transition-[background-color,transform]
-        active:translate-y-px
-        disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT[variant]} ${SIZE[size]} ${className}`}
+      className={`inline-flex min-w-12 items-center justify-center gap-2 rounded-[14px] font-bold transition-all duration-200 cursor-pointer
+        hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.97]
+        disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none ${VARIANT[variant]} ${SIZE[size]} ${className}`}
     >
       {loading ? <Loader2 aria-hidden className="h-5 w-5 animate-spin" /> : Icon ? <Icon aria-hidden className="h-5 w-5 shrink-0" /> : null}
       {children}
@@ -43,8 +43,9 @@ export function IconButton({
       {...rest}
       aria-label={label}
       title={label}
-      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors
-        disabled:opacity-50 ${VARIANT[variant]} ${className}`}
+      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-all duration-200 cursor-pointer
+        hover:-translate-y-0.5 hover:shadow-sm active:scale-95
+        disabled:opacity-50 disabled:hover:translate-y-0 ${VARIANT[variant]} ${className}`}
     >
       <Icon aria-hidden className="h-6 w-6" />
     </button>

@@ -10,8 +10,8 @@ export function Chip({ icon: Icon, children, selected, onClick, className = "" }
 }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={selected}
-      className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border-[1.5px] px-4 font-semibold transition-colors
-        ${selected ? "border-brand bg-brand-soft text-text" : "border-border-input bg-surface text-text shadow-[var(--rim)] hover:bg-surface-2"} ${className}`}>
+      className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border-[1.5px] px-4 font-semibold transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-95
+        ${selected ? "border-brand bg-brand-soft text-text shadow-xs" : "border-border-input bg-surface text-text shadow-[var(--rim)] hover:bg-surface-2 hover:border-brand/50"} ${className}`}>
       {selected ? <Check aria-hidden className="h-5 w-5 text-muted" strokeWidth={2.6} /> : Icon ? <Icon aria-hidden className="h-5 w-5 text-muted" /> : null}
       {children}
     </button>
