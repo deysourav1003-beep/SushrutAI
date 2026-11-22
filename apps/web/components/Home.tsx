@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useSOS } from "@/components/Emergency";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Sheet } from "@/components/ui/Sheet";
+import { DisclaimerChip } from "@/components/ui/Trust";
 import { api, switchProfile } from "@/lib/api";
 import { bcp47, fill, useI18n } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -212,6 +213,9 @@ export function SimpleHome() {
         <SpeakLabel text={t.simpleEmergency} />
       </div>
       <Link href="/me/settings" className="block py-3 text-center font-semibold text-info underline">{t.simpleModeOff}</Link>
+      <footer className="flex flex-col items-center justify-center pt-2 pb-6 text-center">
+        <DisclaimerChip />
+      </footer>
     </div>
   );
 }

@@ -120,7 +120,6 @@ function FullHome() {
           <input id="home-ask" className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={t.orType} />
           <button className="btn btn-outline shrink-0" disabled={!typed.trim()}>{t.send}</button>
         </form>
-        <DisclaimerChip />
       </Card>
     ),
     attention: (
@@ -230,6 +229,9 @@ function FullHome() {
           <button onClick={() => setCustomise(true)} className="inline-flex min-h-12 items-center gap-1.5 rounded-full border-[1.5px] border-border-input bg-surface px-3.5 text-[0.9375rem] font-semibold shadow-[var(--rim)] hover:bg-surface-2">
           <Settings2 aria-hidden className="h-4 w-4" />{t.customiseHome}</button>
       </div>
+      <footer className="flex flex-col items-center justify-center pt-2 pb-6 text-center">
+        <DisclaimerChip />
+      </footer>
       <CustomiseHome open={customise} onClose={() => setCustomise(false)} labels={labels} />
     </div>
   );
