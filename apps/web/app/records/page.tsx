@@ -32,8 +32,8 @@ function UploadTile({ icon: Icon, title, help, accept, onFile, busy }: {
   icon: any; title: string; help: string; accept: string; onFile: (f: File) => void; busy?: boolean;
 }) {
   return (
-    <label className={`flex min-h-24 cursor-pointer items-center gap-4 rounded-[20px] border-[1.5px] border-dashed border-border-input bg-surface p-4 shadow-[var(--rim)] transition-colors hover:border-brand hover:bg-surface-2 ${busy ? "pointer-events-none opacity-60" : ""}`}>
-      <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><Icon className="h-7 w-7" /></span>
+    <label className={`group interactive-card flex min-h-24 cursor-pointer items-center gap-4 rounded-[20px] border-[1.5px] border-dashed border-border-input bg-surface p-4 shadow-[var(--rim)] hover:border-brand hover:bg-surface-2 active:scale-[0.99] ${busy ? "pointer-events-none opacity-60" : ""}`}>
+      <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition-transform duration-200 group-hover:scale-110"><Icon className="h-7 w-7" /></span>
       <span className="min-w-0">
         <span className="display block text-[1.125rem] font-bold">{title}</span>
         <span className="block text-[0.9375rem] text-muted">{help}</span>
@@ -217,14 +217,15 @@ function RecordsInner() {
           <span className="max-sm:sr-only">{t.exportFhir}</span></Button>
       </div>
 
-      <div role="tablist" aria-label={t.recordsTitle} className="well grid grid-cols-5 gap-1 rounded-[20px] p-1.5 lg:max-w-3xl">
+      <div role="tablist" aria-label={t.recordsTitle} className="well grid grid-cols-2 sm:grid-cols-5 gap-1.5 rounded-[20px] p-1.5 lg:max-w-3xl">
         {tabs.map(([k, label, Icon, count]) => (
           <button key={k} role="tab" aria-selected={tab === k} id={`rt-${k}`} aria-controls={`rp-${k}`} onClick={() => setTab(k)}
-            className={`relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[12px] text-[0.8125rem] font-semibold sm:flex-row sm:gap-2 sm:text-[0.9375rem]
-              ${tab === k ? "bg-surface font-bold text-text shadow-[var(--rim),var(--e1)]" : "text-muted hover:text-text"}`}>
-            <Icon aria-hidden className="h-5 w-5" />{label}
+            className={`relative flex min-h-12 sm:min-h-14 flex-row items-center justify-center gap-1.5 sm:gap-2 rounded-[12px] px-2 text-[0.8125rem] font-semibold sm:text-[0.9375rem] transition-all duration-200 active:scale-[0.97] cursor-pointer
+              ${tab === k ? "bg-surface font-bold text-text shadow-[var(--rim),var(--e1)]" : "text-muted hover:text-text hover:bg-surface/50"}`}>
+            <Icon aria-hidden className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+            <span className="truncate">{label}</span>
             {!!count && <span aria-label={fill(t.abnormalCount, { n: count })}
-              className="absolute right-1.5 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[0.6875rem] font-bold text-on-tone sm:static">{count}</span>}
+              className="grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[0.6875rem] font-bold text-on-tone shrink-0">{count}</span>}
           </button>
         ))}
       </div>
@@ -246,7 +247,7 @@ function RecordsInner() {
         </section>
       )}
 
-      <section role="tabpanel" id={`rp-${tab}`} aria-labelledby={`rt-${tab}`} className={`space-y-4 ${review ? "hidden" : ""}`}>
+      <section key={tab} role="tabpanel" id={`rp-${tab}`} aria-labelledby={`rt-${tab}`} className={`page-enter space-y-4 ${review ? "hidden" : ""}`}>
         {tab === "library" && (
           <>
             <UploadTile icon={FlaskConical} title={t.labUpload} help={t.labUploadHelp} accept="image/*,application/pdf" onFile={(f) => onUpload(f, "lab")} busy={busy === "lab"} />
