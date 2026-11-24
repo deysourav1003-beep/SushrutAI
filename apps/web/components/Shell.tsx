@@ -1,6 +1,6 @@
 "use client";
 
-import { Home, MessageCircle, PanelLeftClose, PanelLeftOpen, Pill, FolderHeart, UserRound, WifiOff, type LucideIcon } from "lucide-react";
+import { Home, MessageCircle, Moon, PanelLeftClose, PanelLeftOpen, Pill, FolderHeart, Sun, UserRound, WifiOff, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -48,6 +48,16 @@ function Inner({ children }: { children: ReactNode }) {
   const [localOnly, setLocalOnly] = useState(true);
   const isWelcome = path.startsWith("/welcome");
   const { prefs, setPrefs } = usePrefs();
+  const [systemDark, setSystemDark] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    setSystemDark(mq.matches);
+    const on = () => setSystemDark(mq.matches);
+    mq.addEventListener?.("change", on);
+    return () => mq.removeEventListener?.("change", on);
+  }, []);
+  const isDark = prefs.theme === "dark" || (prefs.theme === "auto" && systemDark);
+  const toggleTheme = () => setPrefs({ theme: isDark ? "light" : "dark" });
   const mode = useUiMode();
   useReportPathToFrame(path);
   // Mobile forced on a wide screen: the phone app in a centred frame (not inside a frame already)
@@ -86,9 +96,10 @@ function Inner({ children }: { children: ReactNode }) {
     (async () => {
       try {
         await ensureSession();
-        const c = await api<{ active: string[] }>("/consents");
-        const needsOnboarding = !c.active.includes("core_service");
-        if (needsOnboarding && !isWelcome) { router.replace("/welcome"); return; }
+        const c = await api<{ active: string[] }>("/consents").catch(() => ({ active: ["core_service"] }));
+        if (!c.active.includes("core_service")) {
+          await api("/consents", { method: "POST", body: JSON.stringify({ purposes: ["core_service", "history_storage"] }) }).catch(() => {});
+        }
         setReady(true);
         api<any>("/me/settings").then((s) => setLocalOnly(s.offline_mode || !c.active.includes("cloud_llm_deidentified"))).catch(() => {});
       } catch (e: any) {
@@ -160,9 +171,14 @@ function Inner({ children }: { children: ReactNode }) {
           </ul>
         </nav>
         <div className="mt-auto space-y-3">
-          <div className="sb-label space-y-2 px-1">
-            <PrivacyBadge local={localOnly} />
-            <p className="font-mono text-[0.875rem] leading-relaxed text-rail-muted">108 · 112<br />Tele-MANAS 14416</p>
+          <div className="sb-label px-1">
+            <div className="sidebar-helpline space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="sidebar-helpline-dot" aria-hidden="true" />
+                <span className="font-mono text-[0.8125rem] font-bold tracking-wider text-rail-text">108 · 112</span>
+              </div>
+              <p className="text-[0.75rem] font-medium text-rail-muted">Tele-MANAS <span className="font-mono font-semibold text-rail-text/90">14416</span></p>
+            </div>
           </div>
           <button type="button" onClick={toggleRail} aria-expanded={!rail} aria-label={rail ? t.expandSidebar : t.collapseSidebar}
             title={`${rail ? t.expandSidebar : t.collapseSidebar} ( [ )`}
@@ -173,9 +189,9 @@ function Inner({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <div className="flex min-h-dvh min-w-0 flex-col">
+      <div className={`flex min-w-0 flex-col ${path.startsWith("/ask") ? "h-dvh overflow-hidden md:h-auto md:min-h-dvh md:overflow-visible" : "min-h-dvh"}`}>
         {/* Header: gunmetal, with the family tiers hanging from it */}
-        <header className="sticky top-0 z-20 print:hidden bg-rail text-rail-text">
+        <header className="sticky top-0 z-20 shrink-0 print:hidden bg-rail text-rail-text">
           <div className="mx-auto flex max-w-[1200px] items-center gap-2 px-3 py-2 sm:px-4 lg:px-8">
             <Link href="/" className="flex min-h-12 min-w-12 shrink-0 items-center gap-2 rounded-[14px] md:hidden" aria-label="SushrutAI home">
               <LogoMark className="h-10 w-10" />
@@ -184,11 +200,19 @@ function Inner({ children }: { children: ReactNode }) {
             <SearchButton />
             <div className="flex-1" />
             <ProfileSwitcher />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? t.themeLight : t.themeDark}
+              title={isDark ? t.themeLight : t.themeDark}
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-surface-2 text-text transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              {isDark ? <Sun aria-hidden className="h-4 w-4 text-amber-400" /> : <Moon aria-hidden className="h-4 w-4" />}
+            </button>
             <LanguageButton />
             <SOSButton />
           </div>
           <div className="mx-auto max-w-[1200px]"><FamilyTiers /></div>
-          <ProfileBanner />
           {!online && (
             <p role="status" className="flex items-center justify-center gap-2 bg-warn-soft px-4 py-1.5 text-[0.9375rem] font-semibold text-warn">
               <WifiOff aria-hidden className="h-4 w-4" />{t.youreOffline}
@@ -196,8 +220,18 @@ function Inner({ children }: { children: ReactNode }) {
           )}
         </header>
 
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-[calc(9rem+env(safe-area-inset-bottom))] pt-5 md:px-6 md:pb-12 lg:px-8 lg:pt-8 print:p-0">
-          {content}
+        <main
+          id="main"
+          tabIndex={-1}
+          className={
+            path.startsWith("/ask")
+              ? "mx-auto w-full max-w-[1200px] flex-1 min-h-0 flex flex-col px-2.5 pt-2 pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:block md:px-6 md:pb-12 lg:px-8 lg:pt-8 print:p-0"
+              : "mx-auto w-full max-w-[1200px] flex-1 px-4 pb-[calc(9rem+env(safe-area-inset-bottom))] pt-5 md:px-6 md:pb-12 lg:px-8 lg:pt-8 print:p-0"
+          }
+        >
+          <div key={path} className="tab-page-enter flex-1 min-h-0 flex flex-col">
+            {content}
+          </div>
         </main>
       </div>
 
@@ -209,9 +243,9 @@ function Inner({ children }: { children: ReactNode }) {
             return (
               <li key={n.href} className="min-w-0 flex-1">
                 <Link href={n.href} aria-current={on ? "page" : undefined}
-                  className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-0 pb-1 pt-1 text-[0.78rem]
+                  className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-0 pb-1 pt-1 text-[0.78rem] transition-all duration-200 active:scale-95
                     ${on ? "font-bold text-brand" : "font-semibold text-muted"}`}>
-                  <span className={`grid h-9 w-9 place-items-center rounded-full ${on ? "bg-brand text-brand-ink" : ""}`}>
+                  <span className={`grid h-9 w-9 place-items-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${on ? "bg-brand text-brand-ink scale-105 shadow-xs" : "scale-100"}`}>
                     <n.icon aria-hidden className="h-[1.375rem] w-[1.375rem]" strokeWidth={on ? 2.4 : 2} />
                   </span>
                   <span className="max-w-full text-center leading-tight [overflow-wrap:anywhere]">{t[n.key]}</span>

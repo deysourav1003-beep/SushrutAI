@@ -5,122 +5,130 @@
    (one per family member). Jamun purple is reserved for "your next step": the primary action, the next dose and the
    current place. Red is only for emergency and urgent states. Spec: DESIGN.md. */
 :root {
-  --bg: #E4E8EB;             /* brushed steel ground */
-  --surface: #F3F5F7;        /* polished lid, a step under its white rim */
-  --surface-2: #DCE1E5;      /* pressed steel, the inside of a katori */
-  --text: #182028;           /* steel-shadow ink */
-  --muted: #4C5762;
-  --border: #C3CBD2;
-  --border-input: #6F7B86;
-  --brand: #5B2A7A;          /* jamun: next step only */
-  --brand-strong: #46205F;
+  --bg: #EAF8F7;             /* soft aqua background */
+  --surface: #FFFFFF;        /* pure white cards */
+  --surface-2: #E1F5F1;      /* soft mint */
+  --surface-3: #D7F1EF;      /* light aqua */
+  --text: #183C3A;           /* primary text: dark deep teal/green */
+  --muted: #708B88;          /* secondary text: soft grey-green */
+  --border: #D8EBE8;         /* light border */
+  --border-input: #BDE9E2;   /* mint border */
+  --brand: #087F79;          /* primary deep teal */
+  --brand-strong: #075E59;   /* dark teal */
   --brand-ink: #FFFFFF;
-  --brand-soft: #EEE5F4;
-  --info: #1C4F86;           /* links */
-  --info-soft: #DDE7F2;
-  --accent: #D18B06;         /* haldi: marks and highlights, never text on steel */
-  --accent-ink: #2B1C00;
-  --accent-soft: #F5E5BE;
-  --ok: #2B6634;             /* dhania */
-  --ok-soft: #DAEAD6;
-  --warn: #874800;
-  --warn-soft: #F5E2C0;
-  --danger: #A5221A;
-  --danger-soft: #F6DDD9;
-  --on-tone: #FFFFFF;        /* text on solid ok / danger */
-  --emergency: #B3121B;      /* SOS red: background with white text */
-  --series-1: #2a78d6;
-  --series-2: #d95926;
-  --focus: #5B2A7A;
-  /* the shell: a gunmetal rail and header */
-  --rail: #232B33;
-  --rail-2: #313A43;
-  --rail-text: #EEF1F3;
-  --rail-muted: #B1BBC4;
-  --rail-on: #D7BCEB;        /* current place on the rail (jamun, lifted for the dark steel) */
-  --rail-on-ink: #24102F;
-  /* spice codes, one per person (self = haldi) */
-  --sp-0: #C98A0A; --sp-1: #4F7A3A; --sp-2: #C45A16; --sp-3: #3C5A9A; --sp-4: #7D5230; --sp-5: #8E2C6B;
-  /* steel light */
-  --rim: inset 0 1.5px 0 #FFFFFF, inset 0 -1px 0 rgb(24 32 40 / 5%);
-  --well: inset 0 2px 5px rgb(24 32 40 / 17%), inset 0 -1px 0 rgb(255 255 255 / 75%);
-  --e1: 0 1px 2px rgb(24 32 40 / 7%), 0 6px 16px -10px rgb(24 32 40 / 26%);
-  --e2: 0 2px 4px rgb(24 32 40 / 8%), 0 12px 28px -14px rgb(24 32 40 / 36%);
-  --e3: 0 4px 10px rgb(24 32 40 / 10%), 0 28px 56px -20px rgb(24 32 40 / 48%);
+  --brand-soft: #E1F5F1;     /* soft mint */
+  --info: #159D94;           /* secondary teal */
+  --info-soft: #D7F1EF;
+  --accent: #159D94;         /* secondary teal */
+  --accent-ink: #FFFFFF;
+  --accent-soft: #BDE9E2;
+  --ok: #249B76;             /* success */
+  --ok-soft: #E1F5F1;
+  --warn: #E8A84A;           /* warning */
+  --warn-soft: #FEF3E2;
+  --danger: #E36B70;         /* error */
+  --danger-soft: #FDECEE;
+  --on-tone: #FFFFFF;
+  --emergency: #E36B70;
+  --series-1: #087F79;
+  --series-2: #159D94;
+  --focus: #087F79;
+  /* shell */
+  --rail: #FFFFFF;
+  --rail-2: #E1F5F1;
+  --rail-text: #183C3A;
+  --rail-muted: #708B88;
+  --rail-on: #087F79;
+  --rail-on-ink: #FFFFFF;
+  /* family codes */
+  --sp-0: #087F79; --sp-1: #159D94; --sp-2: #249B76; --sp-3: #075E59; --sp-4: #E8A84A; --sp-5: #E36B70;
+  --rim: inset 0 1.5px 0 #FFFFFF, inset 0 -1px 0 rgb(8 127 121 / 5%);
+  --well: inset 0 2px 5px rgb(8 127 121 / 8%), inset 0 -1px 0 rgb(255 255 255 / 75%);
+  --e1: 0 1px 3px rgba(8, 127, 121, 0.05), 0 4px 12px -2px rgba(8, 127, 121, 0.06);
+  --e2: 0 3px 6px rgba(8, 127, 121, 0.06), 0 10px 24px -4px rgba(8, 127, 121, 0.08);
+  --e3: 0 6px 16px rgba(8, 127, 121, 0.08), 0 20px 48px -8px rgba(8, 127, 121, 0.12);
   color-scheme: light;
 }
 
-/* Gunmetal: the same steel at night. */
+/* Deep Emerald-Obsidian Dark Theme */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #22292E; --surface: #2B3338; --surface-2: #343D43; --text: #ECEFF1; --muted: #B4BEC5;
-    --border: #414B52; --border-input: #85919A; --brand: #CBA6E3; --brand-strong: #DDC2EF; --brand-ink: #22102D;
-    --brand-soft: #3A2E45; --info: #93B9EF; --info-soft: #1B2A42; --accent: #E2A72A; --accent-ink: #1F1400;
-    --accent-soft: #3A2F17; --ok: #86CF8F; --ok-soft: #17301C; --warn: #F2B860; --warn-soft: #33260F;
-    --danger: #FF9086; --danger-soft: #3D1A18; --on-tone: #10161F; --emergency: #C0261C; --focus: #CBA6E3;
-    --rail: #111518; --rail-2: #262D32; --rail-text: #E8ECEF; --rail-muted: #9AA6B0; --rail-on: #CBA6E3; --rail-on-ink: #22102D;
-    --sp-0: #E2A72A; --sp-1: #7FB36A; --sp-2: #E8844A; --sp-3: #7E9BDB; --sp-4: #C2946B; --sp-5: #D77BB3;
-    --series-1: #3987e5; --series-2: #e0703f;
-    --rim: inset 0 1px 0 rgb(255 255 255 / 9%);
+    --bg: #081514; --surface: #0F2220; --surface-2: #16302D; --surface-3: #1D3D39;
+    --text: #E6F4F1; --muted: #8EB2AB;
+    --border: #1F3F3B; --border-input: #2A524D;
+    --brand: #159D94; --brand-strong: #1EC2B7; --brand-ink: #041917;
+    --brand-soft: #123632; --info: #2DD4BF; --info-soft: #123632; --accent: #2DD4BF; --accent-ink: #041917;
+    --accent-soft: #1A443F; --ok: #34D399; --ok-soft: #10352B; --warn: #FBBF24; --warn-soft: #2E230F;
+    --danger: #F87171; --danger-soft: #331618; --on-tone: #FFFFFF; --emergency: #EF4444; --focus: #2DD4BF;
+    --rail: #0B1B19; --rail-2: #142B28; --rail-text: #E6F4F1; --rail-muted: #8EB2AB; --rail-on: #159D94; --rail-on-ink: #041917;
+    --sp-0: #2DD4BF; --sp-1: #159D94; --sp-2: #34D399; --sp-3: #5EEAD4; --sp-4: #FBBF24; --sp-5: #F87171;
+    --series-1: #2DD4BF; --series-2: #159D94;
+    --rim: inset 0 1px 0 rgb(255 255 255 / 7%), inset 0 -1px 0 rgb(0 0 0 / 30%);
     --well: inset 0 2px 6px rgb(0 0 0 / 45%), inset 0 -1px 0 rgb(255 255 255 / 5%);
-    --e1: 0 1px 2px rgb(0 0 0 / 30%); --e2: 0 12px 28px -14px rgb(0 0 0 / 70%); --e3: 0 28px 56px -20px rgb(0 0 0 / 80%);
+    --e1: 0 2px 8px rgba(0, 0, 0, 0.35); --e2: 0 10px 24px -4px rgba(0, 0, 0, 0.45); --e3: 0 20px 48px -8px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #22292E; --surface: #2B3338; --surface-2: #343D43; --text: #ECEFF1; --muted: #B4BEC5;
-  --border: #414B52; --border-input: #85919A; --brand: #CBA6E3; --brand-strong: #DDC2EF; --brand-ink: #22102D;
-  --brand-soft: #3A2E45; --info: #93B9EF; --info-soft: #1B2A42; --accent: #E2A72A; --accent-ink: #1F1400;
-  --accent-soft: #3A2F17; --ok: #86CF8F; --ok-soft: #17301C; --warn: #F2B860; --warn-soft: #33260F;
-  --danger: #FF9086; --danger-soft: #3D1A18; --on-tone: #10161F; --emergency: #C0261C; --focus: #CBA6E3;
-  --rail: #111518; --rail-2: #262D32; --rail-text: #E8ECEF; --rail-muted: #9AA6B0; --rail-on: #CBA6E3; --rail-on-ink: #22102D;
-  --sp-0: #E2A72A; --sp-1: #7FB36A; --sp-2: #E8844A; --sp-3: #7E9BDB; --sp-4: #C2946B; --sp-5: #D77BB3;
-  --series-1: #3987e5; --series-2: #e0703f;
-  --rim: inset 0 1px 0 rgb(255 255 255 / 9%);
+  --bg: #081514; --surface: #0F2220; --surface-2: #16302D; --surface-3: #1D3D39;
+  --text: #E6F4F1; --muted: #8EB2AB;
+  --border: #1F3F3B; --border-input: #2A524D;
+  --brand: #159D94; --brand-strong: #1EC2B7; --brand-ink: #041917;
+  --brand-soft: #123632; --info: #2DD4BF; --info-soft: #123632; --accent: #2DD4BF; --accent-ink: #041917;
+  --accent-soft: #1A443F; --ok: #34D399; --ok-soft: #10352B; --warn: #FBBF24; --warn-soft: #2E230F;
+  --danger: #F87171; --danger-soft: #331618; --on-tone: #FFFFFF; --emergency: #EF4444; --focus: #2DD4BF;
+  --rail: #0B1B19; --rail-2: #142B28; --rail-text: #E6F4F1; --rail-muted: #8EB2AB; --rail-on: #159D94; --rail-on-ink: #041917;
+  --sp-0: #2DD4BF; --sp-1: #159D94; --sp-2: #34D399; --sp-3: #5EEAD4; --sp-4: #FBBF24; --sp-5: #F87171;
+  --series-1: #2DD4BF; --series-2: #159D94;
+  --rim: inset 0 1px 0 rgb(255 255 255 / 7%), inset 0 -1px 0 rgb(0 0 0 / 30%);
   --well: inset 0 2px 6px rgb(0 0 0 / 45%), inset 0 -1px 0 rgb(255 255 255 / 5%);
-  --e1: 0 1px 2px rgb(0 0 0 / 30%); --e2: 0 12px 28px -14px rgb(0 0 0 / 70%); --e3: 0 28px 56px -20px rgb(0 0 0 / 80%);
+  --e1: 0 2px 8px rgba(0, 0, 0, 0.35); --e2: 0 10px 24px -4px rgba(0, 0, 0, 0.45); --e3: 0 20px 48px -8px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
-/* ================================================================ Desktop mode: Night Steel Glass
-   docs/DESKTOP_UI_SPEC.md §2. Desktop remaps the same semantic tokens, so every component takes the desktop world.
-   Dark by default on desktop; Light ("Frosted Steel") when the person chose Light. Azure replaces jamun as the
-   one-next-step accent. High contrast still wins (its block comes after and is excluded here). */
-:root[data-ui="desktop"]:not([data-theme="light"]):not([data-contrast="high"]) {
-  --bg: #0B1118; --surface: #18212A; --surface-2: #212B35; --text: #E8EEF3; --muted: #97A6B3;
-  --border: rgb(255 255 255 / 8%); --border-input: #4B5A68;
-  --brand: #1E6FE6; --brand-strong: #1A60C9; --brand-ink: #FFFFFF; --brand-soft: rgb(58 141 255 / 16%);
-  --info: #7FB2FF; --info-soft: rgb(58 141 255 / 12%); --accent: #E2A72A; --accent-ink: #1F1400; --accent-soft: rgb(226 167 42 / 16%);
-  --ok: #3CCB7F; --ok-soft: rgb(60 203 127 / 14%); --warn: #F2B544; --warn-soft: rgb(242 181 68 / 14%);
-  --danger: #FF6B6B; --danger-soft: rgb(255 107 107 / 14%); --on-tone: #0B1118; --emergency: #E5383B; --focus: #3A8DFF;
-  --rail: #0F161E; --rail-2: #1B242E; --rail-text: #E8EEF3; --rail-muted: #97A6B3; --rail-on: #1E6FE6; --rail-on-ink: #FFFFFF;
-  --sp-0: #E2A72A; --sp-1: #7FB36A; --sp-2: #E8844A; --sp-3: #7E9BDB; --sp-4: #C2946B; --sp-5: #D77BB3;
-  --series-1: #3A8DFF; --series-2: #F2A25C;
-  --rim: inset 0 1px 0 rgb(255 255 255 / 6%);
-  --well: inset 0 2px 6px rgb(0 0 0 / 45%), inset 0 -1px 0 rgb(255 255 255 / 4%);
-  --e1: 0 0 0 1px rgb(255 255 255 / 7%); --e2: 0 0 0 1px rgb(255 255 255 / 8%), 0 12px 32px -18px rgb(0 0 0 / 55%);
-  --e3: 0 0 0 1px rgb(255 255 255 / 8%), 0 24px 60px -20px rgb(0 0 0 / 60%);
-  --d-frame: rgb(22 30 39 / 78%); --d-frame-line: rgb(255 255 255 / 6%); --d-tile: rgb(255 255 255 / 3.5%);
-  --d-tile-hover: rgb(255 255 255 / 5.5%); --d-tile-line: rgb(255 255 255 / 7%); --d-tile-line-hover: rgb(255 255 255 / 12%);
-  --d-pop: #1C2631; --d-accent-500: #3A8DFF; --d-faint: #6B7885;
-  --d-glow: radial-gradient(120% 90% at 50% 0%, rgb(58 141 255 / 55%), transparent 70%);
-  --d-amb-1: #12324D; --d-amb-2: #0F2236; --d-band: rgb(120 170 220 / 4%);
-  color-scheme: dark;
+/* ================================================================ Desktop mode
+   docs/DESKTOP_UI_SPEC.md §2. Desktop Teal & Mint Healthcare Palette */
+:root[data-ui="desktop"]:not([data-contrast="high"]) {
+  --bg: #EAF8F7; --surface: #FFFFFF; --surface-2: #E1F5F1; --surface-3: #D7F1EF; --text: #183C3A; --muted: #708B88;
+  --border: #D8EBE8; --border-input: #BDE9E2;
+  --brand: #087F79; --brand-strong: #075E59; --brand-ink: #FFFFFF; --brand-soft: #E1F5F1;
+  --info: #159D94; --info-soft: #D7F1EF; --accent: #159D94; --accent-ink: #FFFFFF; --accent-soft: #BDE9E2;
+  --ok: #249B76; --ok-soft: #E1F5F1; --warn: #E8A84A; --warn-soft: #FEF3E2;
+  --danger: #E36B70; --danger-soft: #FDECEE; --on-tone: #FFFFFF; --emergency: #E36B70; --focus: #087F79;
+  --rail: #FFFFFF; --rail-2: #E1F5F1; --rail-text: #183C3A; --rail-muted: #708B88; --rail-on: #087F79; --rail-on-ink: #FFFFFF;
+  --sp-0: #087F79; --sp-1: #159D94; --sp-2: #249B76; --sp-3: #075E59; --sp-4: #E8A84A; --sp-5: #E36B70;
+  --series-1: #087F79; --series-2: #159D94;
+  --rim: inset 0 1px 0 #FFFFFF;
+  --well: inset 0 2px 6px rgb(8 127 121 / 6%), inset 0 -1px 0 rgb(255 255 255 / 80%);
+  --e1: 0 1px 3px rgba(8, 127, 121, 0.05), 0 2px 8px -2px rgba(8, 127, 121, 0.05);
+  --e2: 0 4px 12px -2px rgba(8, 127, 121, 0.07), 0 12px 28px -6px rgba(8, 127, 121, 0.08);
+  --e3: 0 8px 24px -4px rgba(8, 127, 121, 0.09), 0 24px 48px -12px rgba(8, 127, 121, 0.12);
+  --d-frame: #FFFFFF; --d-frame-line: #D8EBE8; --d-tile: #FFFFFF;
+  --d-tile-hover: #F4FBFA; --d-tile-line: #D8EBE8; --d-tile-line-hover: #BDE9E2;
+  --d-pop: #FFFFFF; --d-accent-500: #087F79; --d-faint: #708B88;
+  --d-glow: radial-gradient(120% 90% at 50% 0%, rgb(8 127 121 / 18%), transparent 70%);
+  --d-amb-1: #E1F5F1; --d-amb-2: #D7F1EF; --d-band: rgb(8 127 121 / 4%);
+  color-scheme: light;
 }
 :root[data-ui="desktop"][data-theme="light"]:not([data-contrast="high"]) {
-  --bg: #E8EEF3; --surface: #F8FAFC; --surface-2: #E9EFF4; --text: #13202B; --muted: #55636F;
-  --border: rgb(19 32 43 / 10%); --border-input: #7A8792;
-  --brand: #1D6BDE; --brand-strong: #175BC0; --brand-ink: #FFFFFF; --brand-soft: #E1ECFB; --focus: #2F7FF0;
-  --info: #1C55A8; --info-soft: #E1ECFB;
-  --rail: #F8FAFC; --rail-2: #E9EFF4; --rail-text: #13202B; --rail-muted: #55636F; --rail-on: #1D6BDE; --rail-on-ink: #FFFFFF;
-  --rim: inset 0 1px 0 rgb(255 255 255 / 90%);
-  --e1: 0 0 0 1px rgb(19 32 43 / 8%), 0 6px 16px -12px rgb(19 32 43 / 22%);
-  --e2: 0 0 0 1px rgb(19 32 43 / 8%), 0 12px 28px -14px rgb(19 32 43 / 30%);
-  --e3: 0 0 0 1px rgb(19 32 43 / 8%), 0 28px 56px -20px rgb(19 32 43 / 40%);
-  --d-frame: rgb(255 255 255 / 70%); --d-frame-line: rgb(19 32 43 / 8%); --d-tile: rgb(255 255 255 / 80%);
-  --d-tile-hover: #FFFFFF; --d-tile-line: rgb(19 32 43 / 8%); --d-tile-line-hover: rgb(19 32 43 / 14%);
-  --d-pop: #FFFFFF; --d-accent-500: #2F7FF0; --d-faint: #6A7884;
-  --d-glow: radial-gradient(120% 90% at 50% 0%, rgb(47 127 240 / 28%), transparent 70%);
-  --d-amb-1: #D3E2F0; --d-amb-2: #DCE7F1; --d-band: rgb(31 111 230 / 5%);
+  --bg: #EAF8F7; --surface: #FFFFFF; --surface-2: #E1F5F1; --surface-3: #D7F1EF; --text: #183C3A; --muted: #708B88;
+  --border: #D8EBE8; --border-input: #BDE9E2;
+  --brand: #087F79; --brand-strong: #075E59; --brand-ink: #FFFFFF; --brand-soft: #E1F5F1;
+  --info: #159D94; --info-soft: #D7F1EF; --accent: #159D94; --accent-ink: #FFFFFF; --accent-soft: #BDE9E2;
+  --ok: #249B76; --ok-soft: #E1F5F1; --warn: #E8A84A; --warn-soft: #FEF3E2;
+  --danger: #E36B70; --danger-soft: #FDECEE; --on-tone: #FFFFFF; --emergency: #E36B70; --focus: #087F79;
+  --rail: #FFFFFF; --rail-2: #E1F5F1; --rail-text: #183C3A; --rail-muted: #708B88; --rail-on: #087F79; --rail-on-ink: #FFFFFF;
+  --sp-0: #087F79; --sp-1: #159D94; --sp-2: #249B76; --sp-3: #075E59; --sp-4: #E8A84A; --sp-5: #E36B70;
+  --series-1: #087F79; --series-2: #159D94;
+  --rim: inset 0 1px 0 #FFFFFF;
+  --well: inset 0 2px 6px rgb(8 127 121 / 6%), inset 0 -1px 0 rgb(255 255 255 / 80%);
+  --e1: 0 1px 3px rgba(8, 127, 121, 0.05), 0 2px 8px -2px rgba(8, 127, 121, 0.05);
+  --e2: 0 4px 12px -2px rgba(8, 127, 121, 0.07), 0 12px 28px -6px rgba(8, 127, 121, 0.08);
+  --e3: 0 8px 24px -4px rgba(8, 127, 121, 0.09), 0 24px 48px -12px rgba(8, 127, 121, 0.12);
+  --d-frame: #FFFFFF; --d-frame-line: #D8EBE8; --d-tile: #FFFFFF;
+  --d-tile-hover: #F4FBFA; --d-tile-line: #D8EBE8; --d-tile-line-hover: #BDE9E2;
+  --d-pop: #FFFFFF; --d-accent-500: #087F79; --d-faint: #708B88;
+  --d-glow: radial-gradient(120% 90% at 50% 0%, rgb(8 127 121 / 18%), transparent 70%);
+  --d-amb-1: #E1F5F1; --d-amb-2: #D7F1EF; --d-band: rgb(8 127 121 / 4%);
   color-scheme: light;
 }
 
@@ -240,17 +248,17 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); }
 /* ================================================================ motion
    One grammar: a lid lifts and settles (short vertical moves, no tilt, no bounce). The katori fills when a dose
    is taken; the current family tier lifts. Only the listening voice well loops. */
-@keyframes lid { from { transform: translateY(6px); opacity: 0.55; } to { transform: none; opacity: 1; } }
-@keyframes fill { from { transform: scale(0.55); opacity: 0.4; } to { transform: none; opacity: 1; } }
-.fill-in { animation: fill 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.lift { animation: lid 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes lid { from { transform: translateY(8px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes fill { from { transform: scale(0.65); opacity: 0.3; } to { transform: none; opacity: 1; } }
+.fill-in { animation: fill 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lift { animation: lid 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
 /* A popover (model switch) lifts like a lid; a disclosure opens downward from its own edge (answer sections, the
    medicines strip, the review panel); suggestion chips settle in when the written ones replace the quick ones. */
-@keyframes unfold { from { clip-path: inset(0 0 100% 0); opacity: 0.5; } to { clip-path: inset(0); opacity: 1; } }
-.pop-in { animation: lid 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.expand-in { animation: unfold 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.chip-in { animation: lid 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.chip-in:nth-child(2) { animation-delay: 40ms; } .chip-in:nth-child(3) { animation-delay: 80ms; } .chip-in:nth-child(4) { animation-delay: 120ms; }
+@keyframes unfold { from { clip-path: inset(0 0 100% 0); opacity: 0.4; } to { clip-path: inset(0); opacity: 1; } }
+.pop-in { animation: lid 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.expand-in { animation: unfold 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.chip-in { animation: lid 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.chip-in:nth-child(2) { animation-delay: 30ms; } .chip-in:nth-child(3) { animation-delay: 60ms; } .chip-in:nth-child(4) { animation-delay: 90ms; }
 
 /* ---------------- the voice well ---------------- */
 @keyframes ripple { from { transform: scale(1); opacity: 0.35; } to { transform: scale(1.45); opacity: 0; } }
@@ -266,10 +274,45 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); }
 button:active > .voice { scale: 0.96; }
 
 /* Sheets lift into place */
-@keyframes sheet-in { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.sheet-in { animation: sheet-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.sheet-scrim { animation: fade-in 0.2s ease-out both; }
+@keyframes sheet-in-mobile {
+  from {
+    transform: translateY(100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes sheet-in-desktop {
+  from {
+    transform: scale(0.96) translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.sheet-in {
+  animation: sheet-in-mobile 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+@media (min-width: 640px) {
+  .sheet-in {
+    animation: sheet-in-desktop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+.sheet-scrim {
+  animation: fade-in 0.28s ease-out both;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  will-change: opacity;
+}
 
 /* The floating mic steps aside while a full voice well is on screen (it stays if it is mid-capture) */
 .floating-mic { transition: opacity 0.2s, scale 0.2s; }
@@ -395,16 +438,19 @@ button:active > .voice { scale: 0.96; }
 .d-page { view-transition-name: page; }
 
 /* Entrances */
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-@keyframes slide-in-r { from { opacity: 0; transform: translateX(24px); } }
-@keyframes pop-scale { from { opacity: 0; transform: scale(0.98); } }
-.d-rise { animation: rise var(--t-panel) var(--ease-out) both; }
-.d-stagger > * { animation: rise var(--t-panel) var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in-r { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+@keyframes pop-scale {
+  from { opacity: 0; transform: scale(0.95) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.d-rise { animation: rise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.d-stagger > * { animation: rise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .d-stagger > *:nth-child(2) { animation-delay: 30ms; } .d-stagger > *:nth-child(3) { animation-delay: 60ms; }
 .d-stagger > *:nth-child(4) { animation-delay: 90ms; } .d-stagger > *:nth-child(5) { animation-delay: 120ms; }
 .d-stagger > *:nth-child(6) { animation-delay: 150ms; } .d-stagger > *:nth-child(n+7) { animation-delay: 150ms; }
-.d-drawer-in { animation: slide-in-r var(--t-panel) var(--ease-out) both; }
-.d-dialog-in { animation: pop-scale var(--t-panel) var(--ease-out) both; }
+.d-drawer-in { animation: slide-in-r 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.d-dialog-in { animation: pop-scale 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; will-change: transform, opacity; }
 .d-press:active { transform: scale(0.98); transition: transform 80ms var(--ease-out); }
 
 /* The rail's current place: a glowing notch just outside the pill */
@@ -452,3 +498,268 @@ button:active > .voice { scale: 0.96; }
 .dr-now { animation: dr-now 480ms var(--ease-out, cubic-bezier(0.16,1,0.3,1)) 450ms both; }
 @media (prefers-reduced-motion: reduce) { .dr-rail, .dr-stop, .dr-now { animation: none !important; } }
 :root[data-motion="reduce"] .dr-rail, :root[data-motion="reduce"] .dr-stop, :root[data-motion="reduce"] .dr-now { animation: none !important; }
+
+/* ---------------- Emergency helplines card in sidebar (subtle luxury breathing glow) ---------------- */
+@keyframes helpline-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes helpline-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+.sidebar-helpline {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 0.625rem 0.75rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 250ms var(--ease-out);
+}
+.sidebar-helpline:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+.sidebar-helpline-dot {
+  position: relative;
+  display: inline-flex;
+  height: 6px;
+  width: 6px;
+  border-radius: 9999px;
+  background-color: var(--emergency, #B3121B);
+  box-shadow: 0 0 8px 1px var(--emergency, #B3121B);
+}
+.sidebar-helpline-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background-color: var(--emergency, #B3121B);
+  opacity: 0.4;
+  animation: helpline-pulse 3.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-helpline-dot::after { animation: none !important; }
+  .sidebar-helpline { transition: none !important; }
+}
+:root[data-motion="reduce"] .sidebar-helpline-dot::after { animation: none !important; }
+:root[data-motion="reduce"] .sidebar-helpline { transition: none !important; }
+
+/* 3D Virtual Healthcare Assistant & Audio Telemetry Animations */
+@keyframes equalizer {
+  0%, 100% { height: 4px; }
+  50% { height: 18px; }
+}
+.eq-bar-1 { animation: equalizer 0.8s ease-in-out infinite; }
+.eq-bar-2 { animation: equalizer 1.1s ease-in-out infinite 0.15s; }
+.eq-bar-3 { animation: equalizer 0.7s ease-in-out infinite 0.3s; }
+.eq-bar-4 { animation: equalizer 0.95s ease-in-out infinite 0.45s; }
+.eq-bar-5 { animation: equalizer 0.75s ease-in-out infinite 0.2s; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.96); opacity: 0.8; }
+  50% { transform: scale(1.12); opacity: 0.2; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+.mic-wave-pulse {
+  animation: pulse-ring 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.avatar-pedestal-glow {
+  background: radial-gradient(circle at 50% 65%, rgba(45, 212, 191, 0.22) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+}
+.glass-panel {
+  background: rgba(14, 23, 38, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+}
+.glass-card-hover {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-hover:hover {
+  background: rgba(20, 31, 54, 0.85);
+  border-color: rgba(45, 212, 191, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar-1, .eq-bar-2, .eq-bar-3, .eq-bar-4, .eq-bar-5, .mic-wave-pulse, .scanner-laser {
+    animation: none !important;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0%); opacity: 0.85; }
+  50% { transform: translateY(180%); opacity: 1; }
+  100% { transform: translateY(0%); opacity: 0.85; }
+}
+.scanner-laser {
+  animation: scanline 3s ease-in-out infinite;
+}
+
+/* Global smooth scrolling & crisp keyboard focus rings */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--focus, #087F79);
+  outline-offset: 2px;
+}
+
+/* Site-wide page & tab switching transitions (fluid GPU-composited motion) */
+@keyframes page-enter-kf {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.992); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.page-enter,
+.tab-page-enter {
+  animation: page-enter-kf 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Smooth theme switching across backgrounds, text, and borders */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 260ms ease, color 220ms ease;
+}
+
+/* Dark mode semantic overrides for hardcoded sage/mint/white utility classes */
+:root[data-theme="dark"] .bg-\[\#EAF8F1\],
+:root[data-theme="dark"] .bg-\[\#EAF8F7\] { background-color: #081514 !important; }
+:root[data-theme="dark"] .bg-\[\#EAF8F1\]\/90 { background-color: rgba(8, 21, 20, 0.9) !important; }
+:root[data-theme="dark"] .bg-\[\#D7EFE4\] { background-color: #0B1B19 !important; }
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .bg-\[\#FFFFFF\],
+:root[data-theme="dark"] .bg-white\/95,
+:root[data-theme="dark"] .bg-white\/90,
+:root[data-theme="dark"] .bg-white\/80,
+:root[data-theme="dark"] .bg-white\/75 { background-color: #0F2220 !important; }
+:root[data-theme="dark"] .bg-\[\#F2FAF6\],
+:root[data-theme="dark"] .bg-\[\#F0FAF5\],
+:root[data-theme="dark"] .bg-\[\#E1F5F1\],
+:root[data-theme="dark"] .bg-\[\#E6F7F0\],
+:root[data-theme="dark"] .bg-\[\#DCF5E9\] { background-color: #16302D !important; }
+:root[data-theme="dark"] .bg-\[\#D4F3E5\],
+:root[data-theme="dark"] .bg-\[\#CCEFE0\] { background-color: #1A3C37 !important; }
+:root[data-theme="dark"] .text-\[\#143B33\],
+:root[data-theme="dark"] .text-\[\#183C3A\],
+:root[data-theme="dark"] .text-\[\#075E59\],
+:root[data-theme="dark"] .text-\[\#184E44\],
+:root[data-theme="dark"] .text-\[\#1E4E45\],
+:root[data-theme="dark"] .text-\[\#204E45\] { color: #E6F4F1 !important; }
+:root[data-theme="dark"] .text-\[\#335B54\],
+:root[data-theme="dark"] .text-\[\#3D645D\],
+:root[data-theme="dark"] .text-\[\#4F736C\],
+:root[data-theme="dark"] .text-\[\#527770\],
+:root[data-theme="dark"] .text-\[\#557B74\],
+:root[data-theme="dark"] .text-\[\#6C9189\],
+:root[data-theme="dark"] .text-\[\#708B88\] { color: #94B8B0 !important; }
+:root[data-theme="dark"] .border-\[\#CCE6DC\],
+:root[data-theme="dark"] .border-\[\#CCE8DC\],
+:root[data-theme="dark"] .border-\[\#CEE6DC\],
+:root[data-theme="dark"] .border-\[\#CDEEE1\],
+:root[data-theme="dark"] .border-\[\#CDEEE0\],
+:root[data-theme="dark"] .border-\[\#D8EBE8\],
+:root[data-theme="dark"] .border-\[\#D9EFE4\],
+:root[data-theme="dark"] .border-\[\#BDE8D5\],
+:root[data-theme="dark"] .border-\[\#BDE9E2\],
+:root[data-theme="dark"] .border-\[\#B8DFCE\] { border-color: #1F3F3B !important; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bg-\[\#EAF8F1\],
+  :root:not([data-theme="light"]) .bg-\[\#EAF8F7\] { background-color: #081514 !important; }
+  :root:not([data-theme="light"]) .bg-\[\#EAF8F1\]\/90 { background-color: rgba(8, 21, 20, 0.9) !important; }
+  :root:not([data-theme="light"]) .bg-\[\#D7EFE4\] { background-color: #0B1B19 !important; }
+  :root:not([data-theme="light"]) .bg-white,
+  :root:not([data-theme="light"]) .bg-\[\#FFFFFF\],
+  :root:not([data-theme="light"]) .bg-white\/95,
+  :root:not([data-theme="light"]) .bg-white\/90,
+  :root:not([data-theme="light"]) .bg-white\/80,
+  :root:not([data-theme="light"]) .bg-white\/75 { background-color: #0F2220 !important; }
+  :root:not([data-theme="light"]) .bg-\[\#F2FAF6\],
+  :root:not([data-theme="light"]) .bg-\[\#F0FAF5\],
+  :root:not([data-theme="light"]) .bg-\[\#E1F5F1\],
+  :root:not([data-theme="light"]) .bg-\[\#E6F7F0\],
+  :root:not([data-theme="light"]) .bg-\[\#DCF5E9\] { background-color: #16302D !important; }
+  :root:not([data-theme="light"]) .bg-\[\#D4F3E5\],
+  :root:not([data-theme="light"]) .bg-\[\#CCEFE0\] { background-color: #1A3C37 !important; }
+  :root:not([data-theme="light"]) .text-\[\#143B33\],
+  :root:not([data-theme="light"]) .text-\[\#183C3A\],
+  :root:not([data-theme="light"]) .text-\[\#075E59\],
+  :root:not([data-theme="light"]) .text-\[\#184E44\],
+  :root:not([data-theme="light"]) .text-\[\#1E4E45\],
+  :root:not([data-theme="light"]) .text-\[\#204E45\] { color: #E6F4F1 !important; }
+  :root:not([data-theme="light"]) .text-\[\#335B54\],
+  :root:not([data-theme="light"]) .text-\[\#3D645D\],
+  :root:not([data-theme="light"]) .text-\[\#4F736C\],
+  :root:not([data-theme="light"]) .text-\[\#527770\],
+  :root:not([data-theme="light"]) .text-\[\#557B74\],
+  :root:not([data-theme="light"]) .text-\[\#6C9189\],
+  :root:not([data-theme="light"]) .text-\[\#708B88\] { color: #94B8B0 !important; }
+  :root:not([data-theme="light"]) .border-\[\#CCE6DC\],
+  :root:not([data-theme="light"]) .border-\[\#CCE8DC\],
+  :root:not([data-theme="light"]) .border-\[\#CEE6DC\],
+  :root:not([data-theme="light"]) .border-\[\#CDEEE1\],
+  :root:not([data-theme="light"]) .border-\[\#CDEEE0\],
+  :root:not([data-theme="light"]) .border-\[\#D8EBE8\],
+  :root:not([data-theme="light"]) .border-\[\#D9EFE4\],
+  :root:not([data-theme="light"]) .border-\[\#BDE8D5\],
+  :root:not([data-theme="light"]) .border-\[\#BDE9E2\],
+  :root:not([data-theme="light"]) .border-\[\#B8DFCE\] { border-color: #1F3F3B !important; }
+}
+
+.interactive-card {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms ease;
+}
+@media (hover: hover) {
+  .interactive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px rgba(8, 127, 121, 0.14);
+  }
+}
+
+.interactive-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 180ms ease,
+              background-color 180ms ease,
+              border-color 180ms ease;
+}
+.interactive-press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none !important; }
+  .interactive-card:hover { transform: none !important; }
+  .interactive-press:active { transform: none !important; }
+}
+:root[data-motion="reduce"] .page-enter { animation: none !important; }
+:root[data-motion="reduce"] .interactive-card:hover { transform: none !important; }
+:root[data-motion="reduce"] .interactive-press:active { transform: none !important; }
+
+/* Hide Next.js dev portal overlay to prevent covering bottom-left profile avatar */
+nextjs-portal {
+  display: none !important;
+}
+
+
